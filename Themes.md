@@ -217,7 +217,7 @@ This will be improved, along with making a tool available to automatically conve
 ## Theme screens
 
 Screens customization is currently in very early work-in-progress.
-The current long-term idea would be to use [heavyweight scripting](#heavyweight-scripting) to assemble elements to use to build screens, while using something similar to the [HUD format](#theme-hud) to define individual elements (using higher-performance [lightweight scripting](#lightweight-scripting).
+The current long-term idea would be to use [heavyweight scripting](#heavyweight-scripting) to assemble elements to build screens, while using something similar to the [HUD format](#theme-hud) to define individual elements (using higher-performance [lightweight scripting](#lightweight-scripting)).
 
 ### Hardcoded paths
 
