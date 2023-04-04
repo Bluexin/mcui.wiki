@@ -6,6 +6,10 @@ As of writing this, the current theme format version is INDEV.
 We will transition towards using [Semantic Versioning](https://semver.org/) as we get closer to releasable beta builds.
 Along with this we will include the minimum version number for new features.
 
+ - [Installing themes](#installing-themes)
+ - [Legacy themes](#legacy-themes)
+ - [Authoring themes](#authoring-themes)
+
 # Installing themes
 
 Themes can be installed by adding a resource pack containing a theme :
@@ -18,7 +22,7 @@ This will make the theme appear in the SAOUI options, where it can be enabled an
 
 These refer to themes using the old format, which includes the [HUD](#theme-hud) and very basic [screens](#theme-screens) customization support, whose structure looks like this : 
 ```
-.
+<pack root folder>
 ├── assets
 │   └── saoui
 │       ├── textures
@@ -35,7 +39,6 @@ These refer to themes using the old format, which includes the [HUD](#theme-hud)
 │           └── style.css
 ├── pack.mcmeta
 └── pack.png
-
 ```
 The mod will try it's best to load legacy-format themes, however please understand that features and support may be limited and pack authors are advised to migrate as soon as possible (in line with the SAOUI release schedule...) to the new format described below. Please find help in our Discord server should you need it !
 Each section should include a note specifying support in legacy themes.
@@ -125,7 +128,8 @@ themes
     └── style.css
 ```
 
-**Legacy themes** : the compatibility loader will load legacy themes using the resource pack file (or folder) name as **namespace** and the same name barring any extensions as **identifier**. For example, the legacy `saoui_hex.zip` will be uniquely identified as `saoui_hex.zip:saoui_hex`. Note that this means the **namespace** will be different when working on a pack as a flat folder from when it is zipped up for sharing !
+**Legacy themes** : the compatibility loader will load legacy themes using the resource pack file (or folder) name as **namespace** and the same name barring the potential ZIP extension as **identifier**. For example, the legacy `saoui_hex.zip` will be uniquely identified as `saoui_hex.zip:saoui_hex`. Note that this means the **namespace** will be different when working on a pack as a flat folder from when it is zipped up for sharing !
+The **theme texture root** will be `assets/saoui/textures` and the **theme root** will be `assets/saoui/themes`.
 
 ## Theme metadata
 
@@ -227,7 +231,7 @@ These include the following (relative to the **theme texture root**) :
  - `./status_icons/*.png` used for status icons (currently only for use in [HUD](#theme-hud)), see the full list [here](https://github.com/Bluexin/saoui/tree/feature/luafy-menus/src/main/resources/assets/saoui/textures/sao/status_icons)
  - `./menu/icons/*.png` used for the menu icons, see the full list [here](https://github.com/Bluexin/saoui/tree/feature/luafy-menus/src/main/resources/assets/saoui/textures/sao/menu/icons)
 
-**Legacy themes** : this feature is supported for [legacy themes](#legacy-themes)
+**Legacy themes** : this feature is unsupported for [legacy themes](#legacy-themes) TODO: restore compatibility for hardcoded path customizations in existing legacy packs
 
 ### Stylesheet
 
@@ -252,4 +256,11 @@ Note that unlike real CSS, each of the selectors is hardcoded to a specific use 
 
 ## Tips for local development
 
- (TODO)
+You can add a resource pack as a flat (unzipped) directory, and edit any files you want.
+To view your changes in-game, you can reload resource packs (F3+T) and everything _should_ behave (including reloading [theme-specific settings file](#theme-settings)).
+If it doesn't, please report using GitHub Issues or our Discord server !
+
+Warning, error and debug messages are being logged using the `saoui` logger, or a more specific logger in some cases.
+TODO: refine and document the different loggers in use
+
+The long-term goal regarding these events is to provide a graphical overview with a list of warning/error events happening during theme loading.
