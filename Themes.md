@@ -14,17 +14,90 @@ This will make the theme appear in the SAOUI options, where it can be activated 
 # Authoring themes
 
 ## Table of Contents
- * [Theme metadata](#theme-metadata)
  * [Theme structure](#theme-structure)
+ * [Theme metadata](#theme-metadata)
+ * [Theme localization](#theme-localization)
  * [Theme settings](#theme-settings)
  * [Theme HUD](#theme-hud)
  * [Theme screens](#theme-screens)
+ * [Tips for local development](#tips-for-local-development)
+
+## Theme structure
+**Note : all folders and files should use only lowercase characters, numbers and underscores as is the case with any Minecraft resource pack (AFAIK)**
+
+The basic resource pack structure is the same as for vanilla resource packs : 
+```
+<pack root folder>
+├── assets
+│   ├── saoui_hex_new_format
+│   └── wip_test_theme
+├── pack.mcmeta
+└── pack.png
+```
+
+In `assets/`, you can have as many folders as you want. Each of these folders will be considered a separate theme namespace similar to a modid (if it contains themes).
+Namespaces can contain one or more themes using the following structure : 
+```
+<namespace root>
+├── lang (1)
+│   └── en_us.lang
+├── sounds (2)
+├── sounds.json (2)
+├── textures (3)
+│   ├── alo
+│   ├── ggo
+│   ├── hex
+│   ├── hex2
+│   ├── os
+│   ├── sao
+│   ├── sao_json
+└── themes (4)
+    ├── alo
+    ├── ggo
+    ├── hex
+    ├── hex2
+    ├── os
+    ├── sao
+    └── sao_json
+```
+
+1. `lang/` contains translation files (just like regular resource packs). See [here](#theme-localization) for theme-specific options.
+2. `sounds/` contains custom sounds. Full theme-specific support for this is not yet implemented.
+3. `textures/` contains custom texture files. Common practice and support for several customizations currently rely on using one folder per theme, using the theme's identifier.
+4. `themes/` contains the main theme customization files like [metadata](#theme-metadata) and [settings](#theme-settings).
+
+```
+themes
+├── alo
+│   ├── hud.xml
+│   └── style.css
+├── ggo
+│   ├── hud.xml
+│   └── style.css
+├── hex
+│   ├── hud.xml
+│   └── style.css
+├── hex2
+│   ├── hud.xml
+│   ├── settings.json
+│   └── style.css
+├── os
+│   ├── hud.xml
+│   └── style.css
+├── sao
+│   ├── hud-schema.xsd
+│   ├── hud.xml
+│   └── style.css
+└── sao_json
+    ├── hud.json
+    └── style.css
+```
 
 ## Theme metadata
 
  (TODO)
 
-## Theme structure
+## Theme localization
 
  (TODO)
 
@@ -37,5 +110,9 @@ This will make the theme appear in the SAOUI options, where it can be activated 
  (TODO)
 
 ## Theme screens
+
+ (TODO)
+
+## Tips for local development
 
  (TODO)
