@@ -2,7 +2,7 @@ This section contains documentation regarding the new themes system included in 
 Note that themes are in active development right now and things are subject to change.
 We'll try to update these pages as often as possible to reflect updates, and please share your suggestions (both regarding the content and the format of this page) in our Discord server.
 
-As of writing this, the current theme format version is INDEV.
+As of writing this, the theme format version is INDEV.
 We will transition towards using [Semantic Versioning](https://semver.org/) as we get closer to releasable beta builds.
 Along with this we will include the minimum version number for new features.
 
