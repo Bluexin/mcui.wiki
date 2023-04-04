@@ -248,6 +248,9 @@ Note that unlike real CSS, each of the selectors is hardcoded to a specific use 
 
 ### Lightweight scripting
 
+High-performance scripting of values currently in use in the [HUD](#theme-hud).
+This includes support for using gameplay values, calculus, settings, ... 
+
  (TODO)
 
 ### Heavyweight scripting
