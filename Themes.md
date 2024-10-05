@@ -155,20 +155,20 @@ theme.<theme-namespace>.<theme-identifier>.description=User-friendly theme descr
 
 As an example, here's the current (as of writing this) theme-specific localization for the built-in themes : 
 ```
-theme.saoui.alo.name=ALO
-theme.saoui.alo.description=Built-in theme inspired by ALfheim Online
-theme.saoui.ggo.name=GGO
-theme.saoui.ggo.description=Built-in theme inspired by GunGale Online by Blaez
-theme.saoui.hex.name=Hex
-theme.saoui.hex.description=Built-in dark theme using hexagonal geometry by Genetyx8
-theme.saoui.hex2.name=[WIP] Hex2
-theme.saoui.hex2.description=[WIP] Built-in experimental variant of the Hex theme using WIP features
-theme.saoui.os.name=OS
-theme.saoui.os.description=Built-in theme inspired by Ordinal Scale by Blaez
-theme.saoui.sao.name=SAO
-theme.saoui.sao.description=Built-in theme inspired by SAO (the original theme of the mod)
-theme.saoui.sao_json.name=[WIP] SAO
-theme.saoui.sao_json.description=[WIP] Built-in experimental variant of the SAO theme using JSON hud
+mcui.theme.saoui.alo.name=ALO
+mcui.theme.saoui.alo.description=Built-in theme inspired by ALfheim Online
+mcui.theme.saoui.ggo.name=GGO
+mcui.theme.saoui.ggo.description=Built-in theme inspired by GunGale Online by Blaez
+mcui.theme.saoui.hex.name=Hex
+mcui.theme.saoui.hex.description=Built-in dark theme using hexagonal geometry by Genetyx8
+mcui.theme.saoui.hex2.name=[WIP] Hex2
+mcui.theme.saoui.hex2.description=[WIP] Built-in experimental variant of the Hex theme using WIP features
+mcui.theme.saoui.os.name=OS
+mcui.theme.saoui.os.description=Built-in theme inspired by Ordinal Scale by Blaez
+mcui.theme.saoui.sao.name=SAO
+mcui.theme.saoui.sao.description=Built-in theme inspired by SAO (the original theme of the mod)
+mcui.theme.saoui.sao_json.name=[WIP] SAO
+mcui.theme.saoui.sao_json.description=[WIP] Built-in experimental variant of the SAO theme using JSON hud
 ```
 Since they're built into the SAOUI mod, we defined all of them in the `saoui` namespace (which matches the modid).
 Each theme uses a recognizable acronym used to clearly distinguish theme-specific resources in the pack by their folder name.
