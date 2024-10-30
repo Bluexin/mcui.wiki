@@ -18,6 +18,8 @@ Themes can be installed by adding a resource pack containing a theme :
 This will make the theme appear in the SAOUI options, where it can be enabled and disabled at will :
 ![image](https://user-images.githubusercontent.com/8713616/229900814-850a6300-7f16-4c3a-a671-db1d10a8bf4d.png)
 
+**TODO : update documentation with Screen-specific themes**
+
 # Legacy themes
 
 These refer to themes using the old format, which includes the [HUD](#theme-hud) and very basic [screens](#theme-screens) customization support, whose structure looks like this :
