@@ -6,9 +6,9 @@ As of writing this, the theme format version is INDEV.
 We will transition towards using [Semantic Versioning](https://semver.org/) as we get closer to releasable beta builds.
 Along with this we will include the minimum version number for new features.
 
- - [Installing themes](#installing-themes)
- - [Legacy themes](#legacy-themes)
- - [Authoring themes](#authoring-themes)
+- [Installing themes](#installing-themes)
+- [Legacy themes](#legacy-themes)
+- [Authoring themes](#authoring-themes)
 
 # Installing themes
 
@@ -20,23 +20,23 @@ This will make the theme appear in the SAOUI options, where it can be enabled an
 
 # Legacy themes
 
-These refer to themes using the old format, which includes the [HUD](#theme-hud) and very basic [screens](#theme-screens) customization support, whose structure looks like this : 
+These refer to themes using the old format, which includes the [HUD](#theme-hud) and very basic [screens](#theme-screens) customization support, whose structure looks like this :
 ```
 <pack root folder>
 ├── assets
-│   └── saoui
-│       ├── textures
-│       │   ├── ascii.png
-│       │   ├── entities.png
-│       │   ├── gui.png
-│       │   ├── icons.png
-│       │   ├── logo.png
-│       │   ├── particleLarge.png
-│       │   └── slot.png
-│       └── themes
-│           ├── hud-schema.xsd
-│           ├── hud.xml
-│           └── style.css
+│   └── saoui
+│       ├── textures
+│       │   ├── ascii.png
+│       │   ├── entities.png
+│       │   ├── gui.png
+│       │   ├── icons.png
+│       │   ├── logo.png
+│       │   ├── particleLarge.png
+│       │   └── slot.png
+│       └── themes
+│           ├── hud-schema.xsd
+│           ├── hud.xml
+│           └── style.css
 ├── pack.mcmeta
 └── pack.png
 ```
@@ -48,44 +48,44 @@ Each section should include a note specifying support in legacy themes.
 # Authoring themes
 
 ## Table of Contents
- * [Theme structure](#theme-structure)
- * [Theme metadata](#theme-metadata)
- * [Theme localization](#theme-localization)
- * [Theme settings](#theme-settings)
- * [Theme HUD](#theme-hud)
- * [Theme screens](#theme-screens)
- * [Theme scripting](#theme-scripting)
- * [Tips for local development](#tips-for-local-development)
+* [Theme structure](#theme-structure)
+* [Theme metadata](#theme-metadata)
+* [Theme localization](#theme-localization)
+* [Theme settings](#theme-settings)
+* [Theme HUD](#theme-hud)
+* [Theme screens](#theme-screens)
+* [Theme scripting](#theme-scripting)
+* [Tips for local development](#tips-for-local-development)
 
 ## Theme structure
 **Note : all folders and files should use only lowercase characters, numbers and underscores as is the case with any Minecraft resource pack (AFAIK)**
 
-The basic resource pack structure is the same as for vanilla resource packs : 
+The basic resource pack structure is the same as for vanilla resource packs :
 ```
 <pack root folder>
 ├── assets
-│   ├── saoui_hex_new_format
-│   └── wip_test_theme
+│   ├── saoui_hex_new_format
+│   └── wip_test_theme
 ├── pack.mcmeta
 └── pack.png
 ```
 
 In `assets/`, you can have as many folders as you want. Each of these folders will be considered a separate theme **namespace** similar to a modid (if it contains themes).
-Namespaces can contain one or more themes using the following structure : 
+Namespaces can contain one or more themes using the following structure :
 ```
 <namespace root>
 ├── lang (1)
-│   └── en_us.lang
+│   └── en_us.lang
 ├── sounds (2)
 ├── sounds.json (2)
 ├── textures (3)
-│   ├── alo
-│   ├── ggo
-│   ├── hex
-│   ├── hex2
-│   ├── os
-│   ├── sao
-│   ├── sao_json
+│   ├── alo
+│   ├── ggo
+│   ├── hex
+│   ├── hex2
+│   ├── os
+│   ├── sao
+│   ├── sao_json
 └── themes (4)
     ├── alo
     ├── ggo
@@ -96,6 +96,8 @@ Namespaces can contain one or more themes using the following structure :
     └── sao_json
 ```
 
+**TODO: this structure needs to be updated (ie theme resources being under the theme root)**
+
 1. `lang/` contains translation files (just like regular resource packs). See [here](#theme-localization) for theme-specific options.
 2. `sounds/` contains custom sounds. Full theme-specific support for this is not yet implemented.
 3. `textures/` contains custom texture files. Common practice and support for several customizations currently rely on using one folder per theme, using the theme's **identifier**. These theme-specific texture folders will later be referred to as the **theme texture root**s.
@@ -104,25 +106,25 @@ Namespaces can contain one or more themes using the following structure :
 ```
 themes
 ├── alo
-│   ├── hud.xml
-│   └── style.css
+│   ├── hud.xml
+│   └── style.css
 ├── ggo
-│   ├── hud.xml
-│   └── style.css
+│   ├── hud.xml
+│   └── style.css
 ├── hex
-│   ├── hud.xml
-│   └── style.css
+│   ├── hud.xml
+│   └── style.css
 ├── hex2
-│   ├── hud.xml
-│   ├── settings.json
-│   └── style.css
+│   ├── hud.xml
+│   ├── settings.json
+│   └── style.css
 ├── os
-│   ├── hud.xml
-│   └── style.css
+│   ├── hud.xml
+│   └── style.css
 ├── sao
-│   ├── hud-schema.xsd
-│   ├── hud.xml
-│   └── style.css
+│   ├── hud-schema.xsd
+│   ├── hud.xml
+│   └── style.css
 └── sao_json
     ├── hud.json
     └── style.css
@@ -133,11 +135,11 @@ The **theme texture root** will be `assets/saoui/textures` and the **theme root*
 
 ## Theme metadata
 
-General theme metadata is yet to be developed. The plan is for it to include a few technical properties to help deliver quality themes : 
- - theme version
- - theme format officially supported version(s)
- - potential SAOUI addons support (along with versions)
- - customization for the currently "expected paths" (see [HUD](#theme-hud) and [screens](#theme-screens))
+General theme metadata is yet to be developed. The plan is for it to include a few technical properties to help deliver quality themes :
+- theme version
+- theme format officially supported version(s)
+- potential SAOUI addons support (along with versions)
+- customization for the currently "expected paths" (see [HUD](#theme-hud) and [screens](#theme-screens))
 
 If you have other suggestions for metadata, please post them on our Discord server ;)
 
@@ -146,14 +148,14 @@ If you have other suggestions for metadata, please post them on our Discord serv
 ## Theme localization
 
 Currently, out of the box expected localization is for the theme's name and description.
-The following two translation keys are used by the base mod : 
+The following two translation keys are used by the base mod :
 ```
 theme.<theme-namespace>.<theme-identifier>.name=User-friendly Theme Name
 theme.<theme-namespace>.<theme-identifier>.description=User-friendly theme description
 ```
 (if you need a refresher on theme namespace and identifier, please refer to the section on [theme structure](#theme-structure))
 
-As an example, here's the current (as of writing this) theme-specific localization for the built-in themes : 
+As an example, here's the current (as of writing this) theme-specific localization for the built-in themes :
 ```
 mcui.theme.saoui.alo.name=ALO
 mcui.theme.saoui.alo.description=Built-in theme inspired by ALfheim Online
@@ -174,7 +176,7 @@ Since they're built into the SAOUI mod, we defined all of them in the `saoui` na
 Each theme uses a recognizable acronym used to clearly distinguish theme-specific resources in the pack by their folder name.
 Note again that both have to be made up of lowercase characters, numbers and underscores.
 
-**Legacy themes** : see the special compatibility handling of [legacy themes](#legacy-themes) in the [structure](#theme-structure) section regarding **namespace** and **identifier**. 
+**Legacy themes** : see the special compatibility handling of [legacy themes](#legacy-themes) in the [structure](#theme-structure) section regarding **namespace** and **identifier**.
 
 ## Theme settings
 
@@ -184,7 +186,7 @@ saoui
 ├── friend_list.cfg
 ├── main.cfg
 ├── saoui
-│   └── hex2.cfg
+│   └── hex2.cfg
 └── saoui_hex_new_format
     └── hex2.cfg
 ```
@@ -194,15 +196,82 @@ The format of all these configuration files is the same as it is for Forge mods 
 
 Currently the only use for settings is in the [HUD](#theme-hud) but support is planned in the future [screens](#theme-screens) customization.
 
+Adding settings to your theme can be done by adding a `settings.json` file in your theme's root. The format of this file should be a JSON array with nested objects defined as such :
+```
+key: String
+type: String
+defaultValue: any
+comment: String
+```
+- key : resource location with format category:identifier. This key should be unique per theme. A theme cannot currently access settings defined by another theme
+- type : any of
+    - string (currently unsupported in settings UI)
+    - boolean
+    - int (currently unsupported in settings UI)
+    - double (currently unsupported in settings UI)
+    - choice
+    - resourceLocation (currently unsupported in settings UI)
+- defaultValue : the default value to use for this setting
+- comment : will be displayed to the user when hovering in the UI (TODO : localization), and as comment in the config
+
+In addition to those, depending on the type of setting used some additional parameters are available. Until formal documentation is written, please refer to [Setting](common/src/main/kotlin/be/bluexin/mcui/config/Setting.kt).
+
+### [Example](common/src/main/resources/assets/mcui/themes/hex2/settings.json)
+```json
+[
+  {
+    "key": "hud:remove_hpxp",
+    "type": "boolean",
+    "defaultValue": false,
+    "comment": "Whether to remove HP & XP from showing on the HUD"
+  },
+  {
+    "key": "hud:vertical_hotbar",
+    "type": "boolean",
+    "defaultValue": true,
+    "comment": "Whether to show a vertical hotbar (true = vertical, false = horizontal)"
+  },
+  {
+    "key": "hud:health_offset_x",
+    "type": "double",
+    "defaultValue": 4.0,
+    "min": 0.0,
+    "comment": "Offset on the X axis for the health bar"
+  },
+  {
+    "key": "hud:health_offset_y",
+    "type": "double",
+    "defaultValue": 4.0,
+    "min": 0.0,
+    "comment": "Offset on the y axis for the health bar"
+  },
+  {
+    "key": "hud:hide_exp",
+    "type": "boolean",
+    "defaultValue": false,
+    "comment": "Hide experience section of the HUD"
+  },
+  {
+    "key": "hud:hide_hp",
+    "type": "boolean",
+    "defaultValue": false,
+    "comment": "Hide health numbers section of the HUD"
+  }
+]
+```
+
+### Usage
+Settings can be used in the [HUD miniscripts](#miniscripts) by using `settings.<type>(key)`. For example : `settings.double("hud:health_offset_x")`
+
 **Legacy themes** : this feature is unsupported for [legacy themes](#legacy-themes) (it might _technically_ work, but is untested and therefore unsupported. If you are adding custom settings anyway, you might as well update your pack format 😉)
 
 ## Theme HUD
 
 Themes can define a custom HUD using a XML or JSON-formatted file.
 The file is expected in the **theme root** with the name `hud.xml` (XML format) or `hud.json` (JSON format).
-Please note that values in most fields can be expressed as [lightweight scripts](#lightweight-scripting), regardless of the format you choose.
+Please note that values in most fields can be expressed as [lightweight scripts](#miniscripts), regardless of the format you choose.
 
-**Legacy themes** : both HUD formats are supported in [legacy themes](#legacy-themes) 
+**Legacy themes** : both HUD formats are supported in [legacy themes](#legacy-themes)
 
 ### XML Format
 
@@ -217,19 +286,21 @@ This will be improved, along with making a tool available to automatically conve
 ## Theme screens
 
 Screens customization is currently in very early work-in-progress.
-The current long-term idea would be to use [heavyweight scripting](#heavyweight-scripting) to assemble elements to build screens, while using something similar to the [HUD format](#theme-hud) to define individual elements (using higher-performance [lightweight scripting](#lightweight-scripting)).
+The current long-term idea would be to use [heavyweight scripting](#heavyweight-scripting) to assemble elements to build screens, while using something similar to the [HUD format](#theme-hud) to define individual elements (using higher-performance [lightweight scripting](#miniscripts)).
 
 ### Hardcoded paths
+
+**Update :** hardcoded paths are deprecated and should not be used anymore as more advanced screen customization is in the works (but not yet documented). This will be fully released in an upcoming version.
 
 Until we finish designing more advanced screens customization, some specific paths can be used to customize some screen elements.
 Any non-customized resource defined here will currently default to the SAO theme's equivalent.
 These include the following (relative to the **theme texture root**) :
- - `./gui.png` used for menu root categories and player character sheet
- - `./slot.png` used for the background of Icon+Label elements
- - `./entities.png` used for the entity health bars and crystals
- - `./particlelarge.png` used for the death particles
- - `./status_icons/*.png` used for status icons (currently only for use in [HUD](#theme-hud)), see the full list [here](https://github.com/Bluexin/saoui/tree/feature/luafy-menus/src/main/resources/assets/saoui/textures/sao/status_icons)
- - `./menu/icons/*.png` used for the menu icons, see the full list [here](https://github.com/Bluexin/saoui/tree/feature/luafy-menus/src/main/resources/assets/saoui/textures/sao/menu/icons)
+- `./gui.png` used for menu root categories and player character sheet
+- `./slot.png` used for the background of Icon+Label elements
+- `./entities.png` used for the entity health bars and crystals
+- `./particlelarge.png` used for the death particles
+- `./status_icons/*.png` used for status icons (currently only for use in [HUD](#theme-hud)), see the full list [here](https://github.com/Bluexin/saoui/tree/feature/luafy-menus/src/main/resources/assets/saoui/textures/sao/status_icons)
+- `./menu/icons/*.png` used for the menu icons, see the full list [here](https://github.com/Bluexin/saoui/tree/feature/luafy-menus/src/main/resources/assets/saoui/textures/sao/menu/icons)
 
 **Legacy themes** : this feature is unsupported for [legacy themes](#legacy-themes) TODO: restore compatibility for hardcoded path customizations in existing legacy packs
 
@@ -244,18 +315,18 @@ Note that unlike real CSS, each of the selectors is hardcoded to a specific use 
 
 ## Theme scripting
 
- (TODO)
+(TODO)
 
-### Lightweight scripting
+### Miniscripts
 
-High-performance scripting of values currently in use in the [HUD](#theme-hud).
-This includes support for using gameplay values, calculus, settings, ... 
+High-performance scripting of values currently in use in the [HUD](#theme-hud), Fragments and Widgets.
+This includes support for using gameplay values, calculus, settings, ...
 
- (TODO)
+(TODO)
 
 ### Heavyweight scripting
 
- (TODO)
+(TODO)
 
 ## Tips for local development
 
