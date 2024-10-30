@@ -322,6 +322,11 @@ Note that unlike real CSS, each of the selectors is hardcoded to a specific use 
 High-performance scripting of values currently in use in the [HUD](#theme-hud), Fragments and Widgets.
 This includes support for using gameplay values, calculus, settings, ...
 
+Informal documentation references : 
+- [IHudDrawContext](/common/src/main/java/be/bluexin/mcui/deprecated/api/themes/IHudDrawContext.java) : on the way to being deprecated in favour of more structured approach
+- [DrawContext](/common/src/main/kotlin/be/bluexin/mcui/themes/miniscript/api/DrawContext.kt) : replacement for IHudDrawContext
+  - other files in [miniscript api](/common/src/main/kotlin/be/bluexin/mcui/themes/miniscript/api) referenced from DrawContext
+à
 (TODO)
 
 ### Heavyweight scripting
