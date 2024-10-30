@@ -214,9 +214,9 @@ comment: String
 - defaultValue : the default value to use for this setting
 - comment : will be displayed to the user when hovering in the UI (TODO : localization), and as comment in the config
 
-In addition to those, depending on the type of setting used some additional parameters are available. Until formal documentation is written, please refer to [Setting](common/src/main/kotlin/be/bluexin/mcui/config/Setting.kt).
+In addition to those, depending on the type of setting used some additional parameters are available. Until formal documentation is written, please refer to [Setting](https://github.com/Bluexin/saoui/tree/2.0-1.19.4-port/common/src/main/kotlin/be/bluexin/mcui/config/Setting.kt).
 
-### [Example](common/src/main/resources/assets/mcui/themes/hex2/settings.json)
+### [Example](https://github.com/Bluexin/saoui/tree/2.0-1.19.4-port/common/src/main/resources/assets/mcui/themes/hex2/settings.json)
 ```json
 [
   {
@@ -322,11 +322,11 @@ Note that unlike real CSS, each of the selectors is hardcoded to a specific use 
 High-performance scripting of values currently in use in the [HUD](#theme-hud), Fragments and Widgets.
 This includes support for using gameplay values, calculus, settings, ...
 
-Informal documentation references : 
-- [IHudDrawContext](/common/src/main/java/be/bluexin/mcui/deprecated/api/themes/IHudDrawContext.java) : on the way to being deprecated in favour of more structured approach
-- [DrawContext](/common/src/main/kotlin/be/bluexin/mcui/themes/miniscript/api/DrawContext.kt) : replacement for IHudDrawContext
-  - other files in [miniscript api](/common/src/main/kotlin/be/bluexin/mcui/themes/miniscript/api) referenced from DrawContext
-à
+Informal documentation references :
+- [IHudDrawContext](https://github.com/Bluexin/saoui/tree/2.0-1.19.4-port/common/src/main/java/be/bluexin/mcui/deprecated/api/themes/IHudDrawContext.java) : on the way to being deprecated in favour of more structured approach
+- [DrawContext](https://github.com/Bluexin/saoui/tree/2.0-1.19.4-port/common/src/main/kotlin/be/bluexin/mcui/themes/miniscript/api/DrawContext.kt) : replacement for IHudDrawContext
+  - other files in [miniscript api](https://github.com/Bluexin/saoui/tree/2.0-1.19.4-port/common/src/main/kotlin/be/bluexin/mcui/themes/miniscript/api) referenced from DrawContext
+
 (TODO)
 
 ### Heavyweight scripting
