@@ -328,6 +328,7 @@ Informal documentation references :
 - [IHudDrawContext](https://github.com/Bluexin/saoui/tree/2.0-1.19.4-port/common/src/main/java/be/bluexin/mcui/deprecated/api/themes/IHudDrawContext.java) : on the way to being deprecated in favour of more structured approach
 - [DrawContext](https://github.com/Bluexin/saoui/tree/2.0-1.19.4-port/common/src/main/kotlin/be/bluexin/mcui/themes/miniscript/api/DrawContext.kt) : replacement for IHudDrawContext
   - other files in [miniscript api](https://github.com/Bluexin/saoui/tree/2.0-1.19.4-port/common/src/main/kotlin/be/bluexin/mcui/themes/miniscript/api) referenced from DrawContext
+- Static libs (**TODO**)
 
 (TODO)
 
